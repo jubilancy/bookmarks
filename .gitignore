@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.wrangler/
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/

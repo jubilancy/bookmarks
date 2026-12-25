@@ -1,0 +1,26 @@
+---
+layout: page
+title: contact
+lede: >-
+  bluesky is the fastest way to reach me. email works too — i read it,
+  i'm just a little slower there.
+---
+<section>
+  <div class="section-heading"><span>reach me</span></div>
+  {% include contact-list.html items=site.data.contact.reach %}
+</section>
+
+<section>
+  <div class="section-heading"><span>elsewhere</span></div>
+  {% include contact-list.html items=site.data.contact.elsewhere %}
+</section>
+
+<section>
+  <div class="section-heading"><span>some good reasons to write</span></div>
+  <div class="prose">
+    <p>
+      you found something broken on one of my sites. you made something
+      you think i'd like. you want to trade bookmarks. you're building something small and weird and want a second pair of eyes.
+    </p>
+  </div>
+</section>

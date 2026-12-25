@@ -1,0 +1,50 @@
+---
+layout: default
+title: glosse.me
+scripts: [/assets/js/home.js]
+---
+<h1 class="page-title">hi, i'm eliana 👋</h1>
+<a class="hero-link" href="https://web.archive.org/web/20090831175808/http://geocities.com/mnovelland/main.html" rel="noopener"><img class="hero-gif" src="https://blob.gifcities.org/gifcities/A5EWMNH2DYQLKAD4RVEIJNVLFNU6UA5Y.gif" alt="animated banner from an archived GeoCities page" width="211" height="27" loading="lazy" /></a>
+<p class="lede">
+  I build small things for the web — feeds, galleries, bookmark tools, gardens of
+  half-finished notes. Nothing here asks you to sign up for anything.
+</p>
+<p class="lede">
+  This is home base. Everything else lives one link away: what I'm
+  <a href="/projects/">building</a>, what I'm <a href="/notes/">thinking about</a>,
+  and <a href="/about/">who's typing</a>.
+</p>
+
+<section>
+  <div class="section-heading"><span>sites</span></div>
+  <ul class="link-list">
+    {%- for s in site.data.sites %}
+    <li>
+      <a href="{{ s.url }}">
+        <span class="name">{{ s.name }}</span>
+        <span class="desc">{{ s.desc }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>recent repos</span>
+    <a href="/projects/">see all</a>
+  </div>
+  <ul class="repo-list" id="repoPreview">
+    <li class="state">Loading repos…</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>latest notes</span>
+    <a href="/notes/">see all</a>
+  </div>
+  <ul class="note-list" id="notePreview">
+    <li class="state">Loading notes…</li>
+  </ul>
+</section>

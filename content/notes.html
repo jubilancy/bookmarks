@@ -1,0 +1,22 @@
+---
+layout: page
+title: notes
+description: A microblog, syndicated from Bluesky.
+scripts: [/assets/js/notes.js]
+---
+<p class="lede">
+  Short thoughts, posted to
+  <a href="https://bsky.app/profile/{{ site.bluesky }}">@{{ site.bluesky }}</a>
+  and mirrored here. Post over there, it shows up here.
+</p>
+
+<section>
+  <div class="section-heading">
+    <span id="noteCount">posts</span>
+    <a href="https://bsky.app/profile/{{ site.bluesky }}">follow ↗</a>
+  </div>
+  <ul class="note-list" id="noteList">
+    <li class="state">Loading notes…</li>
+  </ul>
+  {% include load-more.html %}
+</section>

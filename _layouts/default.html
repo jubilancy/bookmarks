@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+{% include head.html %}
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true" hidden><i></i></div>
+  {% include motes.html %}
+  <div class="wrap">
+    {% include header.html %}
+    <main>
+      {{ content }}
+    </main>
+  </div>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/fs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% if content contains 'class="embed ' %}<script src="{{ '/assets/js/embeds.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}{% if content contains 'class="footnotes"' %}<script src="{{ '/assets/js/footnotes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}{% for src in page.scripts %}<script src="{{ src | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endfor %}{% if page.inline_script %}<script>
+{{ page.inline_script }}
+  </script>{% endif %}
+</body>
+</html>

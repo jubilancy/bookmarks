@@ -1,0 +1,29 @@
+---
+sitemap: false
+---
+<!doctype html>
+<!--
+  glosse.me admin: a small CMS that edits this repo through the GitHub API.
+  No server, no build step. The front matter only keeps it out of sitemap.xml;
+  there is no Liquid in this file. See docs/cms.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'" />
+<title>glosse.me · admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' text-anchor='middle' fill='%23fafafa'%3Eg%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>The admin needs JavaScript.</noscript>
+<script src="lib/js-yaml.min.js"></script>
+<script src="lib/marked.min.js"></script>
+<script src="lib/purify.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

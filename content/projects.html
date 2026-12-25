@@ -1,0 +1,20 @@
+---
+layout: page
+title: projects
+description: Live listing of eliana's public GitHub repositories.
+scripts: [/assets/js/projects.js]
+---
+<p class="lede">
+  Every public repo on <a href="https://github.com/{{ site.github_user }}">github.com/{{ site.github_user }}</a>,
+  pulled fresh each time this page loads and sorted by most recently pushed.
+</p>
+
+<section>
+  <div class="section-heading">
+    <span id="repoCount">repositories</span>
+    <a href="https://github.com/{{ site.github_user }}?tab=repositories">on github ↗</a>
+  </div>
+  <ul class="repo-list" id="repoList">
+    <li class="state">Loading repositories…</li>
+  </ul>
+</section>

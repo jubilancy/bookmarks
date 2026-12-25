@@ -1,0 +1,41 @@
+title: glosse.me
+tagline: eliana's corner of the web
+description: glosse.me — eliana's corner of the web.
+url: https://glosse.me
+lang: en
+author: eliana
+
+# Used by jekyll-seo-tag for the structured data search engines read.
+social:
+  name: eliana
+  links:
+    - https://github.com/jubilancy
+    - https://bsky.app/profile/glosse.me
+
+# Accounts the live pages read from (exposed to the browser as window.GLOSSE).
+github_user: jubilancy
+github_repo: jubilancy/glosse.me
+bluesky: glosse.me
+
+favicon: https://www.favicon.cc/favicon/656/281/favicon.png
+
+permalink: pretty
+# Folders of markdown become sections automatically (see README, "Adding content").
+auto_nav: true        # new sections appear in the header; false = terminal only
+sections_ignore: [content]   # top-level folders to never treat as sections (content/ holds one-off pages)
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - docs
+  - vendor
+  - .github
+  - .bundle

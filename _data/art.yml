@@ -1,0 +1,77 @@
+# Links to art, shown at /art/. Paste a link and the build looks up the title,
+# artist, date, medium and image itself. Works best with the Met, Art Institute
+# of Chicago and Wikimedia Commons file pages; other pages use their Open Graph
+# tags, and a direct image URL works too. Add `note:` for your own caption, or
+# `title:`, `artist:`, `date:`, `image:` to override anything.
+# These are starters, swap in the ones you love.
+- https://images.unsplash.com/photo-1579541814924-49fef17c5be5
+- https://images.unsplash.com/photo-1581345837669-4ed1a153b8b8
+- https://images.unsplash.com/photo-1577081395884-e70fc91645ad
+- https://images.unsplash.com/photo-1712687444434-c51a556290c0
+- https://images.unsplash.com/photo-1562576650-27130b06c0ab
+- https://images.unsplash.com/photo-1584440946007-9d4115a4731a
+- https://images.unsplash.com/photo-1586790965612-0a5956405408
+- https://images.unsplash.com/photo-1582023164678-6e60bd522482
+- https://images.unsplash.com/photo-1582023233386-cbd38bc0be16
+- https://images.unsplash.com/photo-1764252252899-a23d849d8670
+- https://images.unsplash.com/photo-1647700310392-17a7546cd724
+- https://images.unsplash.com/photo-1768737890895-0b7ede876d27
+- https://images.unsplash.com/photo-1786267938777-2efa10ffb8bf
+- https://images.unsplash.com/photo-1763296556944-6d8f2844deb5
+- https://images.unsplash.com/photo-1777151324854-e0f378833144
+- https://images.unsplash.com/photo-1753119818246-77cb9d7e4cdf
+- https://images.unsplash.com/photo-1760290014018-fe2d8dfbe081
+- https://images.unsplash.com/photo-1777151324825-e58c381007a6
+- https://images.unsplash.com/photo-1764145467959-5d6eed13cf86
+- https://images.unsplash.com/photo-1760290013454-bd3df1a698f8
+- https://images.unsplash.com/photo-1780947863706-6033a1101ea5
+- https://images.unsplash.com/photo-1783028671904-958eb2bdf7da
+- https://images.unsplash.com/photo-1752249764499-e6fe00096590
+- https://images.unsplash.com/photo-1678380118147-89937760e758
+- https://images.unsplash.com/photo-1695840728810-01f11097bc9b
+- https://images.unsplash.com/photo-1575550596392-20d184e3d9fe
+- https://images.unsplash.com/photo-1776090129577-7a2582a346ba
+- https://images.unsplash.com/photo-1776090104133-c026dc9e1df3
+- https://www.metmuseum.org/art/collection/search/436535
+- https://www.artic.edu/artworks/27992
+- https://www.artic.edu/artworks/28560
+- https://www.metmuseum.org/art/collection/search/45434
+- https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg
+- https://upload.wikimedia.org/wikipedia/commons/0/0a/SLNSW_logo.jpg
+- https://upload.wikimedia.org/wikipedia/commons/0/0b/Weltkarte-ptolemaeus-ausgabe-1548_1-1200x890.jpg
+- https://upload.wikimedia.org/wikipedia/commons/0/0c/1806_Cary_Map_of_Tartary_or_Central_Asia_-_Geographicus_-_Tartary-cary-1806.jpg
+- https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Lithuania.svg
+- https://collections.rmg.co.uk/media/352/767/d2806.jpg
+- https://upload.wikimedia.org/wikipedia/commons/1/16/Abraham_Ortelius_by_Peter_Paul_Rubens.jpg
+- https://upload.wikimedia.org/wikipedia/commons/1/1e/Old_paper_map_vs_modern_aerial_photo.png
+- https://upload.wikimedia.org/wikipedia/commons/2/22/Legal_status_of_German_in_the_world.svg
+- https://upload.wikimedia.org/wikipedia/commons/2/28/Ireland_from_space_edit.jpg
+- https://upload.wikimedia.org/wikipedia/commons/2/2d/Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg
+- https://upload.wikimedia.org/wikipedia/commons/3/38/Amberes%3B_vistas_MAS_2.jpg
+- https://upload.wikimedia.org/wikipedia/commons/3/3b/World_Map_1689.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original
+- https://upload.wikimedia.org/wikipedia/commons/4/44/Merrymount_Press_-_Against_War_by_Erasmus_(colophon).jpg
+- https://upload.wikimedia.org/wikipedia/commons/4/4a/Il_disegno_del_discoperto_della_nova_Franza._.._-_btv1b8446661s_edit.jpg
+- https://upload.wikimedia.org/wikipedia/commons/4/4e/Ortelius_-_Maris_Pacifici_1589.jpg
+- https://upload.wikimedia.org/wikipedia/commons/4/4f/NBVp1.jpg
+- https://upload.wikimedia.org/wikipedia/commons/5/5e/Maerten_de_Vos_-_Gillis_Hooftman.jpg
+- https://upload.wikimedia.org/wikipedia/commons/6/6e/Theatrum_Orbis_Terrarum_-_Africae_Tabula_Nova.jpg
+- https://upload.wikimedia.org/wikipedia/commons/7/73/Humphrey_Lhuyd_(cropped).jpg
+- https://upload.wikimedia.org/wikipedia/commons/8/85/Theatrum_Orbis_Terrarum%2C_by_Abraham_Ortelius%2C_World%2C_1572.jpg
+- https://upload.wikimedia.org/wikipedia/commons/9/98/1570_Typus_Ortelius_mr.jpg
+- https://upload.wikimedia.org/wikipedia/commons/b/b2/Theatrum_Orbis_Terrarum_Frontpage.jpg
+- https://upload.wikimedia.org/wikipedia/commons/b/b5/PietroCoppo.jpg
+- https://upload.wikimedia.org/wikipedia/commons/b/b7/Rome_Colosseum_inscription_2.jpg
+- https://upload.wikimedia.org/wikipedia/commons/c/cf/1562_Americ%C3%A6_Guti%C3%A9rrez.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original
+- https://upload.wikimedia.org/wikipedia/commons/d/dd/Mercator_-_Atlas_-_1595.png
+- https://upload.wikimedia.org/wikipedia/commons/d/df/World_Digital_Library_Logo_2008-04-24.png
+- https://upload.wikimedia.org/wikipedia/commons/e/e2/OrteliusWorldMap1570.jpg
+- https://upload.wikimedia.org/wikipedia/commons/e/e6/Atlas_Ortelius_KB_PPN369376781-001av-001br.jpg
+- https://upload.wikimedia.org/wikipedia/commons/e/e6/Gerardo_Mercatore_-_Gerardus_Mercator.jpg
+- https://upload.wikimedia.org/wikipedia/commons/e/e9/Cambriae_Typus_NLW.jpg
+- https://upload.wikimedia.org/wikipedia/commons/f/f0/Claudius_Ptolemy-_The_World.jpg
+- https://upload.wikimedia.org/wikipedia/commons/f/fc/Portrait_of_Willem_Jansz._Blaeu_(cropped).jpg
+- https://upload.wikimedia.org/wikipedia/commons/f/fd/Atlas_Blaeu_Erfgoed_Leiden_en_Omstreken%2C_p254.jpg
+- https://upload.wikimedia.org/wikipedia/commons/e/e2/OrteliusWorldMap1570.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original
+- https://upload.wikimedia.org/wikipedia/en/1/12/Flag_of_Poland.svg
+- https://commons.wikimedia.org/wiki/File:World_Map_1689.JPG
+- https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/World_Map_1689.JPG/330px-World_Map_1689.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail

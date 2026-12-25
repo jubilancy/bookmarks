@@ -1,0 +1,187 @@
+- Dashboards & Widgets
+- Discord Customization
+- Discord Rich Presence
+- Note-Taking
+- Book Tracking & Goodreads Alternatives
+- Goodreads Data, APIs & Scraping
+- Goodreads on Your Own Site
+- Dithering
+- Ordered Dithering
+- Color & Color Quantization
+- Image Filters
+- Canvas & WebGL
+- Pixel Art & Dithering Apps
+- Figma Plugins
+- GitHub Actions & Marketplace
+- Sitemaps & Site Data
+- Wiki Tools
+- Tag & Hashtag Generators
+- AI APIs & Playgrounds
+- Developer Utilities
+- License
+- Online Tool Collections
+- Tool Aggregators & Reviews
+- Bookmark Managers
+- Google Workspace Converters
+- oEmbed & Link Embedding
+- oEmbed Libraries
+- LLM-Friendly Markdown Tools
+- Browser-Based AI & LLMs
+- Audio & Media Processing
+- Document Processing
+- Geospatial & Data Analysis
+- Cryptography & Security
+- Image Processing & Vision
+- Niche & Experimental WASM
+- License
+- start-of-content
+
+- ✦-awesome-eliana-✦
+- -tools--utilities
+- -github-powered--self-hostable
+- -design--typography
+- -music--audio
+- -knowledge-management--note-taking
+- -indie-web--personal-sites
+- -web-dev-resources
+- -creative-coding--generative-art
+- -monospace--terminal-aesthetic
+- awesome-web-tools
+- data--json-tools
+- csv-parquet--charts
+- text-tools
+- audio-video--transcription
+- ocr
+- image-tools
+- imagemagick
+- icons--svg
+- fonts--color
+- browser-extensions
+- bookmarking--visual-curation
+- website-widgets
+- obsidian
+- bluesky--social-platform-tools
+- media-downloading--archiving
+- music-tools
+- publishing--static-sites
+- wikis--knowledge-bases
+- survival--preparedness
+- telegram-ebook-channels
+- site-discovery--directories
+- games
+- tool-collections--directories
+- web-seo--network-utilities
+- tool-directories
+- text--data-conversion
+- encoding-hashing--crypto
+- image-tools-1
+- video--audio-tools
+- pdf--document-tools
+- design-color--branding
+- fonts--typography
+- developer-utilities
+- web-seo--network-diagnostics
+- downloaders--media-extraction
+- privacy--anti-enshittification
+- self-hosting--software-alternatives
+- chat--communication
+- search-engines--web-directories
+- reference--databases
+- meme--content-generators
+- games-1
+- fun--novelty
+- scripts--downloads
+- awesome-webcraft
+- contents
+- guides--tutorials
+- htmlcssjs-references
+- css-patterns
+- typefaces
+- image-tools-2
+- accessibility
+- modify-other-sites
+- link-maintenance
+- awesome-online-tools
+- contents-1
+- video--media-downloading
+- obsidian-plugins
+- music--playlist-tools
+- file-format-converters-aspose
+- design--dev-utilities-shadcnio
+- text-data--encoding-tools
+- json-tools
+- url-conversion-tools
+- markdown-tools
+- klipy-gifs-memes-stickers
+- research--academic
+- wepplication-utility-suite
+- awesome-free-online-developer--testing-tools
+- contents-2
+- web-scraping-tools
+- web-scraping-guides
+- web-scraping-tutorials
+- testing--browser-automation
+- code-formatters-validators--minifiers
+- code-converters--compilers
+- compare--diff-tools
+- data-format-converters
+- number-base-converters
+- encoders--decoders
+- color--css-tools
+- image--file-converters
+- image-stitching
+- text-tools-1
+- calculators--unit-converters
+- network--web-diagnostics
+- browser--system-info
+- random--test-data-generators
+- security--hashing
+- awesome-tools
+- dashboards--widgets
+- discord-customization
+- discord-rich-presence
+- note-taking
+- book-tracking--goodreads-alternatives
+- goodreads-data-apis--scraping
+- goodreads-on-your-own-site
+- dithering
+- ordered-dithering
+- color--color-quantization
+- image-filters
+- canvas--webgl
+- pixel-art--dithering-apps
+- figma-plugins
+- github-actions--marketplace
+- sitemaps--site-data
+- wiki-tools
+- tag--hashtag-generators
+- ai-apis--playgrounds
+- developer-utilities-1
+- online-tool-collections
+- tool-aggregators--reviews
+- bookmark-managers
+- google-workspace-converters
+- ai--knowledge-tools
+- oembed--link-embedding
+- oembed-libraries
+- php-libraries
+- ruby-libraries
+- python-libraries
+- perl-libraries
+- django--java
+- net--javascript
+- nodejs--elixir
+- aws--other
+- llm-friendly-markdown-tools
+- browser-based-ai--llms
+- audio--media-processing
+- document-processing
+- geospatial--data-analysis
+- cryptography--security
+- image-processing--vision
+- niche--experimental-wasm
+- design--web-tools
+- license
+- license-1
+- -awesome-eliana-
+- readme-ov-file
