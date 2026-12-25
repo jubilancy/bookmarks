@@ -1,10 +1,12 @@
 {%- assign l = include.link -%}
 <li class="link-card" data-tags="{{ l.tags | join: ',' | escape }}">
-  <a href="{{ l.url | escape }}" rel="noopener">
-    <span class="lc-title">{{ l.title | escape }}</span>
-    <span class="lc-host">{{ l.host | escape }}</span>
-    {%- if l.description %}<span class="lc-desc">{{ l.description | escape }}</span>{% endif %}
-    {%- if l.note %}<span class="lc-note">{{ l.note | escape }}</span>{% endif %}
-    {%- if include.category or l.tags.size > 0 %}<span class="lc-foot">{% if include.category %}{{ l.category | escape }}{% else %}{% for t in l.tags %}<span>#{{ t | escape }}</span> {% endfor %}{% endif %}</span>{% endif %}
-  </a>
+  {%- if l.image %}<img class="lc-img" src="{{ l.image | escape }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+  <a class="lc-title" href="{{ l.url | escape }}" rel="noopener">{{ l.title | escape }}</a>
+  <span class="lc-host">{{ l.host | escape }}</span>
+  {%- if l.description %}<span class="lc-desc">{{ l.description | escape }}</span>{% endif %}
+  {%- if l.note %}<span class="lc-note">{{ l.note | escape }}</span>{% endif %}
+  <span class="lc-foot">
+    {%- for m in l.meta %}{% if m.url %}<a href="{{ m.url | escape }}" rel="noopener">{{ m.text | escape }} ↗</a>{% else %}<span>{{ m.text | escape }}</span>{% endif %} {% endfor -%}
+    {%- if include.category %}<span>{{ l.categories | join: ' · ' | escape }}</span>{% else %}{% for t in l.tags %}<span>#{{ t | escape }}</span> {% endfor %}{% endif -%}
+  </span>
 </li>

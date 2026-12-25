@@ -12,15 +12,26 @@ layout: default
   <div>
     <h1 class="page-title">{% include critter.html name=shelf.critter %}{{ shelf.title | escape }}</h1>
     {% if shelf.blurb %}<p class="lede">{{ shelf.blurb | escape }}</p>{% endif %}
-    <input class="nav-search" id="filter" type="search" placeholder="filter {{ shelf.links.size }} link{% if shelf.links.size != 1 %}s{% endif %}…" aria-label="Filter these links" autocomplete="off">
+    <input class="nav-search" id="filter" type="search" placeholder="filter {{ shelf.links.size }} link{% if shelf.links.size != 1 %}s{% endif %}…" aria-label="Filter these links" autocomplete="off"{% if page.page_total > 1 %} data-src="{{ '/links.json' | relative_url }}" data-shelf="{{ shelf.slug }}"{% endif %}>
     {%- if shelf.tags.size > 1 %}
     <div class="chips" role="group" aria-label="Filter by tag">
       {%- for t in shelf.tags %}<button type="button" class="chip" aria-pressed="false" data-tag="{{ t | escape }}">{{ t | escape }}</button>{% endfor -%}
     </div>
     {%- endif %}
     <ul class="cards" id="cards">
-      {%- for l in shelf.links %}{% include link-card.html link=l %}{% endfor %}
+      {%- for l in page.links %}{% include link-card.html link=l %}{% endfor %}
     </ul>
     <p class="state" id="empty" role="status" hidden>nothing here matches.</p>
+    {%- if page.page_total > 1 %}
+    <ul class="cards" id="found" hidden></ul>
+    <nav class="pager" id="pager" aria-label="Pages">
+      {%- assign prev = page.page_number | minus: 1 %}{% assign next = page.page_number | plus: 1 %}
+      {%- if prev == 1 %}<a href="{{ shelf.url | relative_url }}" rel="prev">← prev</a>{% elsif prev > 1 %}<a href="{{ shelf.url | relative_url }}{{ prev }}/" rel="prev">← prev</a>{% endif %}
+      {%- for n in (1..page.page_total) %}
+      <a href="{{ shelf.url | relative_url }}{% if n > 1 %}{{ n }}/{% endif %}" aria-label="Page {{ n }}"{% if n == page.page_number %} aria-current="page"{% endif %}>{{ n }}</a>
+      {%- endfor %}
+      {%- if next <= page.page_total %}<a href="{{ shelf.url | relative_url }}{{ next }}/" rel="next">next →</a>{% endif %}
+    </nav>
+    {%- endif %}
   </div>
 </div>

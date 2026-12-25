@@ -1,6 +1,6 @@
 // Press ~ (or `) on any page for a tiny terminal that navigates the real site.
 (function () {
-  var FS = window.GLOSSE_FS || { pages: [], sites: [], sections: {} };
+  var FS = window.GLOSSE_FS || { pages: [], sites: [] };
   var BASE = (window.GLOSSE || {}).base || '';
   var root, out, input, prompt, opener;
   var history = [], hi = 0;
@@ -56,7 +56,7 @@
     root.addEventListener('click', function () { input.focus(); });
   }
 
-  function label() { return 'eliana@bookmarks:~' + (cwd() ? '/' + cwd() : '') + '$'; }
+  function label() { return 'eliana@bookmarks.glosse.me:~' + (cwd() ? '/' + cwd() : '') + '$'; }
   function line(text, href, cls) {
     var d = document.createElement('div');
     d.className = 'term-line' + (cls ? ' ' + cls : '');
@@ -146,7 +146,9 @@
       return;
     }
     if (!findPage(dir)) { line('ls: ' + arg + ': no such directory'); return; }
-    (FS.sections[dir] || []).forEach(function (e) { line(e.title + ' ↗', e.url); });
+    window.GLOSSE.links(FS.links).then(function (all) {
+      all.forEach(function (l) { if (l.in.indexOf(dir) > -1) line(l.title + ' ↗', l.url); });
+    }).catch(function () { line('ls: could not load the links'); });
   }
 
   function cd(arg) {
