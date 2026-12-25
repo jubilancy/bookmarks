@@ -17,6 +17,10 @@ favicon: https://www.favicon.cc/favicon/656/281/favicon.png
 
 recent_count: 6                   # links under "recently added" on the home page (0 hides it)
 
+# A category page heavier than this many KB continues on /category/2/, /3/ and so on.
+# Counts the page itself, not fonts, scripts or pictures. 0 = never split.
+page_kb: 50
+
 # Blank cells in links.csv are filled in from the linked page. Choose from
 # title, description, image, author. An empty list [] turns this off.
 lookup:

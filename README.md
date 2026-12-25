@@ -30,6 +30,8 @@ Only `url` is needed. Leave any other cell blank, or leave the column out.
 
 Capital letters and spacing don't matter in a category: `Dev` and `dev` are the same page. Links appear in the order of the CSV. If a link is in the CSV twice, the first row is used and any new categories from the second are added to it. A category name can't contain a comma.
 
+**Long categories** are split into pages by weight: once a page would pass 50 KB, the rest continues on `/library/2/`, `/library/3/` and so on. The filter box and tag buttons still cover the whole category.
+
 ## Change things
 
 | I want to… | Edit |
@@ -39,6 +41,7 @@ Capital letters and spacing don't matter in a category: `Dev` and `dev` are the 
 | change the intro text | `index.html` |
 | change footer links | `_data/social.yml` |
 | rename, add or hide CSV columns | `_data/columns.yml` |
+| change how heavy a category page can get before it splits | `page_kb` in `_config.yml` |
 | change the title, favicon, lookups or number of recent links | `_config.yml` |
 
 `glosse.scss`, `features.scss` and `atmosphere.scss` come from glosse.me. The only change is that the Luxi Mono font is taken out; this site uses IBM Plex Mono.

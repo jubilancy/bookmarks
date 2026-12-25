@@ -15,7 +15,9 @@ require_relative "lookup"
 #   site.data.shelves         the categories, each with its links
 #   site.data.links           every link once, in CSV order
 #   site.data.recent          the newest links
-#   site.data.terminal_lists  what `ls <category>` prints in the ~ terminal
+#
+# A category too heavy for one page (page_kb in _config.yml) continues on
+# /digital-collections/2/, /3/ and so on.
 class LinkShelves < Jekyll::Generator
   safe true
   priority :high
@@ -31,20 +33,15 @@ class LinkShelves < Jekyll::Generator
     links.each { |l| finish(l) }
     shelves = shelve(links)
     titles = shelves.to_h { |s| [s["slug"], s["title"]] }
-    links.each { |l| l["categories"] = titles.values_at(*l.delete("shelves").keys) }
+    links.each { |l| l["categories"] = titles.values_at(*(l["in"] = l.delete("shelves").keys)) }
     site.data["shelves"] = shelves
     site.data["links"] = links
     site.data["link_total"] = links.size
     site.data["recent"] = recent(links)
-    site.data["terminal_lists"] = shelves.to_h { |s| [s["slug"], s["links"].map { |l| l.slice("title", "url") }] }
 
-    shelves.each do |shelf|
-      page = Jekyll::PageWithoutAFile.new(site, site.source, shelf["slug"], "index.html")
-      page.data.merge!("layout" => "category", "title" => shelf["title"], "shelf" => shelf,
-                       "description" => shelf["blurb"] || "links filed under #{shelf["title"]}")
-      site.pages << page
-    end
-    Jekyll.logger.info "links:", "#{links.size} links in #{shelves.size} categories"
+    pages = shelves.flat_map { |shelf| paginate(shelf) }
+    site.pages.concat(pages)
+    Jekyll.logger.info "links:", "#{links.size} links in #{shelves.size} categories on #{pages.size} pages"
   end
 
   private
@@ -52,6 +49,60 @@ class LinkShelves < Jekyll::Generator
   def warn(msg)
     Jekyll.logger.warn "links:", msg
     nil # so `next warn(...)` drops the row
+  end
+
+  # ---------- splitting a category into pages by weight ----------
+
+  MIN_CARDS_KB = 5  # links a page always has room for, however low page_kb is
+  PAGER_LINK = 80   # bytes one page number adds, besides its address
+
+  def paginate(shelf)
+    parts = split_by_weight(shelf)
+    parts.each_with_index.map { |links, i| category_page(shelf, links, i + 1, parts.size) }
+  end
+
+  def category_page(shelf, links, number, total)
+    dir = number == 1 ? shelf["slug"] : File.join(shelf["slug"], number.to_s)
+    page = Jekyll::PageWithoutAFile.new(@site, @site.source, dir, "index.html")
+    title = number == 1 ? shelf["title"] : "#{shelf["title"]}, page #{number}"
+    page.data.merge!("layout" => "category", "title" => title, "shelf" => shelf, "links" => links,
+                     "page_number" => number, "page_total" => total,
+                     "description" => shelf["blurb"] || "links filed under #{shelf["title"]}")
+    page
+  end
+
+  # Fills each page with cards, in order, until the next one would pass page_kb.
+  # Sizes are real: the cards and the page around them are rendered and measured.
+  def split_by_weight(shelf)
+    limit = @site.config["page_kb"].to_f * 1024
+    links = shelf["links"]
+    return [links] unless limit.positive?
+
+    sizes = links.map { |l| card_size(l) }
+    empty = category_page(shelf, [], 1, 1)
+    empty.render(@site.layouts, @site.site_payload)
+    room = limit - empty.output.bytesize
+    return [links] if sizes.sum <= room
+
+    room -= (sizes.sum / [room, MIN_CARDS_KB * 1024].max + 3).ceil * (PAGER_LINK + shelf["url"].bytesize)
+    room = [room, MIN_CARDS_KB * 1024].max
+    parts = [[]]
+    used = 0
+    links.zip(sizes) do |link, size|
+      if used + size > room && parts.last.any?
+        parts << []
+        used = 0
+      end
+      parts.last << link
+      used += size
+    end
+    parts
+  end
+
+  def card_size(link)
+    @card ||= Liquid::Template.parse("{% include link-card.html link=l %}")
+    @card_sizes ||= {}.compare_by_identity
+    @card_sizes[link] ||= @card.render!({ "l" => link }, registers: { site: @site, page: {} }).bytesize
   end
 
   def split(cell)

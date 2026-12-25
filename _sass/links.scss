@@ -125,6 +125,10 @@ h1.page-title { font-size: 1.25rem; }
 .shelf-page .cards { margin-top: 1rem; }
 .shelf-page .chips + .cards { margin-top: 0; }
 .chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1.75rem; font-size: 0.85rem; }
+.pager a { min-width: 2.2rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); text-align: center; text-decoration: none; }
+.pager a:hover, .pager a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+.pager a[aria-current="page"] { font-weight: 700; }
 
 @media (max-width: 760px) {
   .shelf-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
