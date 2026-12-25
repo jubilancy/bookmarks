@@ -101,6 +101,8 @@ h1.page-title { font-size: 1.25rem; }
 .lc-host { color: var(--accent); font-size: 0.75rem; margin-top: 0.15rem; }
 .lc-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-top: 0.55rem; }
 .lc-note { font-size: 0.82rem; font-style: italic; line-height: 1.6; margin-top: 0.55rem; padding-left: 0.7rem; border-left: 2px solid var(--accent); white-space: pre-line; }
+/* Long descriptions stop after 4 lines; search and filter still look at all of it. */
+.lc-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .lc-foot { color: var(--muted); font-size: 0.72rem; margin-top: auto; padding-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; }
 .lc-foot a { position: relative; z-index: 1; color: inherit; text-underline-offset: 3px; }
 .lc-foot a:hover { color: var(--accent); }

@@ -7,6 +7,6 @@
   {%- if l.note %}<span class="lc-note">{{ l.note | escape }}</span>{% endif %}
   <span class="lc-foot">
     {%- for m in l.meta %}{% if m.url %}<a href="{{ m.url | escape }}" rel="noopener">{{ m.text | escape }} ↗</a>{% else %}<span>{{ m.text | escape }}</span>{% endif %} {% endfor -%}
-    {%- if include.category %}<span>{{ l.category | escape }}</span>{% else %}{% for t in l.tags %}<span>#{{ t | escape }}</span> {% endfor %}{% endif -%}
+    {%- if include.category %}<span>{{ l.categories | join: ' · ' | escape }}</span>{% else %}{% for t in l.tags %}<span>#{{ t | escape }}</span> {% endfor %}{% endif -%}
   </span>
 </li>

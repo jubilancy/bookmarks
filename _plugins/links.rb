@@ -3,8 +3,9 @@ require "date"
 require "uri"
 require_relative "lookup"
 
-# Turns links.csv into the site. Every distinct value in the category
-# column becomes a page: "Digital Collections" -> /digital-collections/.
+# Turns links.csv into the site. Every distinct name in the category column
+# becomes a page: "Digital Collections" -> /digital-collections/. A cell can hold
+# several, separated by commas; the link then appears on each of those pages.
 # Only the url column is needed. Blank cells are filled in from the linked page
 # where possible (lookup.rb) and otherwise left out. Rows without a usable url are
 # skipped with a warning naming the row, so one bad line never breaks the build.
@@ -12,6 +13,7 @@ require_relative "lookup"
 #
 # Also fills in, for the templates:
 #   site.data.shelves         the categories, each with its links
+#   site.data.links           every link once, in CSV order
 #   site.data.recent          the newest links
 #   site.data.terminal_lists  what `ls <category>` prints in the ~ terminal
 class LinkShelves < Jekyll::Generator
@@ -28,7 +30,10 @@ class LinkShelves < Jekyll::Generator
     LinkLookup.new(site).fill(links)
     links.each { |l| finish(l) }
     shelves = shelve(links)
+    titles = shelves.to_h { |s| [s["slug"], s["title"]] }
+    links.each { |l| l["categories"] = titles.values_at(*l.delete("shelves").keys) }
     site.data["shelves"] = shelves
+    site.data["links"] = links
     site.data["link_total"] = links.size
     site.data["recent"] = recent(links)
     site.data["terminal_lists"] = shelves.to_h { |s| [s["slug"], s["links"].map { |l| l.slice("title", "url") }] }
@@ -47,6 +52,10 @@ class LinkShelves < Jekyll::Generator
   def warn(msg)
     Jekyll.logger.warn "links:", msg
     nil # so `next warn(...)` drops the row
+  end
+
+  def split(cell)
+    cell.to_s.split(/[,;]/).map(&:strip).reject(&:empty?)
   end
 
   def norm(header)
@@ -84,14 +93,23 @@ class LinkShelves < Jekyll::Generator
       host = host_of(link["url"])
       next warn("#{where} skipped: no usable http(s) url") unless host
 
-      link["category"] ||= "unsorted"
-      link["slug"] = slug(link["category"])
-      key = [link["slug"], link["url"].sub(%r{/\z}, "")]
-      next warn("#{where} skipped: already listed on row #{seen[key]}") if seen[key]
+      # { "digital-collections" => "Digital Collections", ... }
+      names = split(link.delete("category"))
+      names = ["unsorted"] if names.empty?
+      shelves = names.uniq { |n| slug(n) }.to_h { |n| [slug(n), n] }
 
-      seen[key] = i + 2
+      key = link["url"].sub(%r{/\z}, "")
+      if (first = seen[key])
+        extra = shelves.keys - first["shelves"].keys - ["unsorted"]
+        first["shelves"].merge!(shelves.slice(*extra))
+        next warn("#{where} is a repeat of \"#{first["title"] || first["url"]}\"" +
+                  (extra.any? ? "; its categories were added to that one" : ", skipped"))
+      end
+
+      link["shelves"] = shelves
+      seen[key] = link
       link["host"] = host.delete_prefix("www.")
-      link["tags"] = link["tags"].to_s.split(/[,;]/).map { |t| t.strip.delete_prefix("#").downcase }.reject(&:empty?).uniq
+      link["tags"] = split(link["tags"]).map { |t| t.delete_prefix("#").downcase }.uniq
       link["own"] = own.map { |h| [h.strip, row[h].to_s.strip] }.reject { |_, v| v.empty? }
       link["date"] = parse_date(link["date"])
       link
@@ -159,13 +177,14 @@ class LinkShelves < Jekyll::Generator
     info = @site.data["categories"] || {}
     critters = Dir.children(File.join(@site.source, "assets/critters/gif")).map { |f| File.basename(f, ".gif") }.sort
     order = info.keys
-    groups = links.group_by { |l| l["slug"] }.sort_by { |s, _| [order.index(s) || order.size, s] }
-    groups.map do |slug, items|
+    groups = Hash.new { |h, k| h[k] = [] }
+    links.each { |l| l["shelves"].each_key { |s| groups[s] << l } }
+    groups.sort_by { |s, _| [order.index(s) || order.size, s] }.map do |slug, items|
       meta = info[slug] || {}
       # Same critter every build, whatever else is in the CSV.
       critter = meta["critter"] || critters[slug.sum % critters.size]
       tags = items.flat_map { |l| l["tags"] }.tally.sort_by { |t, n| [-n, t] }.map(&:first)
-      { "slug" => slug, "url" => "/#{slug}/", "title" => meta["title"] || items.first["category"],
+      { "slug" => slug, "url" => "/#{slug}/", "title" => meta["title"] || items.first["shelves"][slug],
         "blurb" => meta["blurb"], "critter" => critter, "links" => items, "tags" => tags }
     end
   end

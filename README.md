@@ -13,7 +13,7 @@ Only `url` is needed. Leave any other cell blank, or leave the column out.
 | `url` | where the link goes; starts with `http://` or `https://` | the row is skipped |
 | `title` | | looked up from the page, else made from the address |
 | `description` | the line under the title | looked up from the page |
-| `category` | becomes the page: `Digital Collections` is `/digital-collections/` | goes to `/unsorted/` |
+| `category` | becomes the page: `Digital Collections` is `/digital-collections/`. Separate several with commas, and the link appears on each page | goes to `/unsorted/` |
 | `note` | your own comment | left out |
 | `tags` | separated by commas; filter buttons on the category page | left out |
 | `image` | address of a picture for the card | left out |
@@ -28,7 +28,7 @@ Only `url` is needed. Leave any other cell blank, or leave the column out.
 
 **Lookups** happen while the site builds, with the code behind glosse.me's link cards. What you type always wins. Some sites block lookups, and those links use a title made from the address until you type one. `lookup` in `_config.yml` can also fill in `image` and `author`, or turn lookups off.
 
-Capital letters and spacing don't matter in a category: `Dev` and `dev` are the same page. Links appear in the order of the CSV. A repeat of the same link in the same category is skipped, and the build log names the row.
+Capital letters and spacing don't matter in a category: `Dev` and `dev` are the same page. Links appear in the order of the CSV. If a link is in the CSV twice, the first row is used and any new categories from the second are added to it. A category name can't contain a comma.
 
 ## Change things
 

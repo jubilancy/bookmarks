@@ -2,8 +2,7 @@
 sitemap: false
 ---
 [
-{%- assign first = true -%}
-{%- for s in site.data.shelves %}{% for l in s.links %}{% unless first %},{% endunless %}{% assign first = false %}
-{"title": {{ l.title | jsonify }}, "url": {{ l.url | jsonify }}, "host": {{ l.host | jsonify }}, "description": {{ l.description | jsonify }}, "note": {{ l.note | jsonify }}, "image": {{ l.image | jsonify }}, "meta": {{ l.meta | jsonify }}, "tags": {{ l.tags | jsonify }}, "category": {{ s.title | jsonify }}}
-{%- endfor %}{% endfor %}
+{%- for l in site.data.links %}{% unless forloop.first %},{% endunless %}
+{"title": {{ l.title | jsonify }}, "url": {{ l.url | jsonify }}, "host": {{ l.host | jsonify }}, "description": {{ l.description | jsonify }}, "note": {{ l.note | jsonify }}, "image": {{ l.image | jsonify }}, "meta": {{ l.meta | jsonify }}, "tags": {{ l.tags | jsonify }}, "category": {{ l.categories | join: " · " | jsonify }}}
+{%- endfor %}
 ]
