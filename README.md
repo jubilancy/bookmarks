@@ -43,6 +43,8 @@ Capital letters and spacing don't matter in a category: `Dev` and `dev` are the 
 
 `glosse.scss`, `features.scss` and `atmosphere.scss` come from glosse.me. The only change is that the Luxi Mono font is taken out; this site uses IBM Plex Mono.
 
+Ideas for later are in [`docs/ideas.md`](docs/ideas.md).
+
 ## Setup
 
 1. **Settings → Pages → Custom domain**: `bookmarks.glosse.me`.

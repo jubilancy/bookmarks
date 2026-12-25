@@ -31,4 +31,4 @@ plugins:
 sass:
   style: compressed
 
-exclude: [links.csv, Gemfile, Gemfile.lock, README.md, vendor, .github, .bundle]
+exclude: [links.csv, docs, Gemfile, Gemfile.lock, README.md, vendor, .github, .bundle]
