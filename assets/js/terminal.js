@@ -1,11 +1,11 @@
 // Press ~ (or `) on any page for a tiny terminal that navigates the real site.
 (function () {
-  var FS = window.GLOSSE_FS || { pages: [], sites: [], contact: [], greenhouse: [], sections: {} };
-  var G = window.GLOSSE || {};
+  var FS = window.GLOSSE_FS || { pages: [], sites: [], sections: {} };
+  var BASE = (window.GLOSSE || {}).base || '';
   var root, out, input, prompt, opener;
   var history = [], hi = 0;
 
-  function cwd() { return location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]; }
+  function cwd() { return location.pathname.slice(BASE.length).replace(/^\/+|\/+$/g, '').split('/')[0]; }
   function findPage(name) {
     name = String(name || '').toLowerCase();
     return FS.pages.filter(function (p) { return p.name === name; })[0];
@@ -15,10 +15,6 @@
     return FS.sites.filter(function (s) {
       return s.name === name || s.name.split('.')[0] === name;
     })[0];
-  }
-  function findEntry(path) {
-    var sec = (FS.sections || {})[path.split('/')[0]] || [];
-    return sec.filter(function (e) { return e.url === '/' + path + '/'; })[0];
   }
   function clean(a) { return String(a || '').replace(/^~?\/+|\/+$/g, '').toLowerCase(); }
 
@@ -60,7 +56,7 @@
     root.addEventListener('click', function () { input.focus(); });
   }
 
-  function label() { return 'eliana@glosse.me:~' + (cwd() ? '/' + cwd() : '') + '$'; }
+  function label() { return 'eliana@bookmarks:~' + (cwd() ? '/' + cwd() : '') + '$'; }
   function line(text, href, cls) {
     var d = document.createElement('div');
     d.className = 'term-line' + (cls ? ' ' + cls : '');
@@ -118,8 +114,8 @@
     var arg = parts.slice(1).join(' ');
     switch (name) {
       case 'help':
-        line('ls [dir]       list pages, or a section (try: ls notes)');
-        line('cd <dir>       go to a page (try: cd projects, cd ..)');
+        line('ls [category]  list categories, or the links in one');
+        line('cd <category>  go to a category (cd .. for home)');
         line('pwd, whoami, date, echo, clear');
         line('theme [light|dark]');
         line('exit           close (or press Esc)');
@@ -150,32 +146,19 @@
       return;
     }
     if (!findPage(dir)) { line('ls: ' + arg + ': no such directory'); return; }
-    if (dir === 'notes') return liveNotes();
-    if (dir === 'projects') return liveRepos();
-    if (dir === 'changelog') return liveCommits();
-    if (FS.sections && FS.sections[dir]) {
-      FS.sections[dir].forEach(function (e) { line(e.date + '  ' + e.title, e.url); });
-    } else if (dir === 'contact') {
-      FS.contact.forEach(function (c) { line(c.label + '  ' + c.text, c.url); });
-    } else if (dir === 'greenhouse') {
-      FS.greenhouse.forEach(function (g) { line(g.name, g.url); });
-    } else {
-      line('(nothing to list) try: cd ' + dir);
-    }
+    (FS.sections[dir] || []).forEach(function (e) { line(e.title + ' ↗', e.url); });
   }
 
   function cd(arg) {
     var dir = clean(arg);
     if (!arg || arg === '~' || arg === '/' || arg === '..') {
-      if (location.pathname === '/') { line('already home'); return; }
-      location.href = '/';
+      if (!cwd()) { line('already home'); return; }
+      location.href = BASE + '/';
       return;
     }
     var page = findPage(dir);
     var site = findSite(dir);
-    var entry = findEntry(dir);
     if (page) { location.href = page.url; }
-    else if (entry) { location.href = entry.url; }
     else if (site) { location.href = site.url; }
     else { line('cd: ' + arg + ': no such directory'); }
   }
@@ -187,44 +170,6 @@
     docEl.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
     line('theme: ' + next);
-  }
-
-  function getJson(url) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    });
-  }
-  function failed() { line('could not reach the network right now.'); }
-
-  function liveNotes() {
-    line('fetching notes…');
-    getJson('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' +
-      encodeURIComponent(G.bluesky) + '&limit=10&filter=posts_no_replies')
-      .then(function (data) {
-        (data.feed || []).filter(function (i) { return !i.reason; }).forEach(function (i) {
-          var rkey = i.post.uri.split('/').pop();
-          var text = (i.post.record.text || '').replace(/\s+/g, ' ');
-          line(timeAgo(i.post.record.createdAt) + '  ' + (text.length > 80 ? text.slice(0, 79) + '…' : text),
-            'https://bsky.app/profile/' + G.bluesky + '/post/' + rkey);
-        });
-      }).catch(failed);
-  }
-  function liveRepos() {
-    line('fetching repos…');
-    getJson('https://api.github.com/users/' + G.github + '/repos?sort=pushed&per_page=15')
-      .then(function (repos) {
-        repos.forEach(function (r) { line(r.name + '  ' + timeAgo(r.pushed_at), r.html_url); });
-      }).catch(failed);
-  }
-  function liveCommits() {
-    line('fetching commits…');
-    getJson('https://api.github.com/repos/' + G.repo + '/commits?per_page=10')
-      .then(function (commits) {
-        commits.forEach(function (c) {
-          line(c.sha.slice(0, 7) + '  ' + c.commit.message.split('\n')[0], c.html_url);
-        });
-      }).catch(failed);
   }
 
   var lastFocus = null;

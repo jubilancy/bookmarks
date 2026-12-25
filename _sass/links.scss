@@ -1,0 +1,109 @@
+/* Everything that makes this site look different from glosse.me lives here.
+   glosse.scss, features.scss and atmosphere.scss are glosse.me's own files. */
+
+/* ---------- colors: glosse.me, a shade greener ---------- */
+
+:root {
+  --bg: #f5f7ef;
+  --fg: #1c241b;
+  --muted: #5f6b5b;
+  --border: #dce2d2;
+  --card: #fcfdf8;
+  --accent: #3f6f3b;
+}
+
+[data-theme="dark"] {
+  --bg: #0d120d;
+  --fg: #e5eadf;
+  --muted: #8d9a87;
+  --border: #242d23;
+  --card: #131a13;
+  --accent: #93c08a;
+}
+
+/* ---------- wider page ---------- */
+
+.wrap, footer { max-width: 960px; }
+header { margin-bottom: 2.75rem; }
+h1.page-title { font-size: 1.25rem; }
+.nav-search { margin-top: 0.4rem; }
+.nav-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.read-progress i { background: var(--accent); }
+.lede { max-width: 62ch; }
+[hidden] { display: none !important; }
+
+.critter { display: inline-block; line-height: 0; }
+.critter img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.page-title .critter { margin-right: 0.6rem; vertical-align: middle; }
+.n { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+
+/* ---------- home: categories ---------- */
+
+.shelves, .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.shelves { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.shelves a {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 0.9rem;
+  align-content: start;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.shelves .critter { grid-row: span 2; align-self: start; }
+.sh-title { font-weight: 700; font-size: 0.95rem; overflow-wrap: anywhere; }
+.sh-blurb { color: var(--muted); font-size: 0.8rem; line-height: 1.55; margin-top: 0.25rem; }
+.shelves a:hover, .link-card a:hover { border-color: var(--accent); }
+.shelves a:hover .sh-title, .link-card a:hover .lc-title { color: var(--accent); }
+
+/* ---------- link cards ---------- */
+
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+#results { margin-top: 0.25rem; }
+.link-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s ease;
+}
+.lc-title { font-weight: 700; font-size: 0.9rem; transition: color 0.15s ease; }
+.lc-host { color: var(--accent); font-size: 0.75rem; margin-top: 0.15rem; }
+.lc-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-top: 0.55rem; }
+.lc-note { font-size: 0.82rem; font-style: italic; line-height: 1.6; margin-top: 0.55rem; padding-left: 0.7rem; border-left: 2px solid var(--accent); white-space: pre-line; }
+.lc-foot { color: var(--muted); font-size: 0.72rem; margin-top: auto; padding-top: 0.7rem; }
+
+/* ---------- category page: list of categories beside the links ---------- */
+
+.shelf-page { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.rail {
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+}
+.rail a[aria-current="page"] { color: var(--accent); }
+.shelf-page .chips { margin: 0.9rem 0 1.1rem; }
+.shelf-page .cards { margin-top: 1rem; }
+.shelf-page .chips + .cards { margin-top: 0; }
+.chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 760px) {
+  .shelf-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .rail { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem 1rem; }
+}

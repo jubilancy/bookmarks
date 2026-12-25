@@ -1,5 +1,7 @@
+---
+sitemap: false
+---
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://glosse.me/sitemap.xml
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

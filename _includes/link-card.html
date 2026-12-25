@@ -1,0 +1,10 @@
+{%- assign l = include.link -%}
+<li class="link-card" data-tags="{{ l.tags | join: ',' | escape }}">
+  <a href="{{ l.url | escape }}" rel="noopener">
+    <span class="lc-title">{{ l.title | escape }}</span>
+    <span class="lc-host">{{ l.host | escape }}</span>
+    {%- if l.description %}<span class="lc-desc">{{ l.description | escape }}</span>{% endif %}
+    {%- if l.note %}<span class="lc-note">{{ l.note | escape }}</span>{% endif %}
+    {%- if include.category or l.tags.size > 0 %}<span class="lc-foot">{% if include.category %}{{ l.category | escape }}{% else %}{% for t in l.tags %}<span>#{{ t | escape }}</span> {% endfor %}{% endif %}</span>{% endif %}
+  </a>
+</li>

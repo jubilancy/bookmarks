@@ -1,9 +1,9 @@
 /* Luxi Mono (Bigelow & Holmes). Served unmodified, as the license requires;
    see assets/fonts/luxi-mono/LICENSE.txt. */
-@font-face { font-family: "Luxi Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/luxi-mono/luximr.ttf") format("truetype"); }
-@font-face { font-family: "Luxi Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/luxi-mono/luximb.ttf") format("truetype"); }
-@font-face { font-family: "Luxi Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/luxi-mono/luximri.ttf") format("truetype"); }
-@font-face { font-family: "Luxi Mono"; font-style: italic; font-weight: 700; font-display: swap; src: url("/assets/fonts/luxi-mono/luximbi.ttf") format("truetype"); }
+@font-face { font-family: "Luxi Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/luxi-mono/luximr.ttf") format("truetype"); }
+@font-face { font-family: "Luxi Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/luxi-mono/luximb.ttf") format("truetype"); }
+@font-face { font-family: "Luxi Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/luxi-mono/luximri.ttf") format("truetype"); }
+@font-face { font-family: "Luxi Mono"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/luxi-mono/luximbi.ttf") format("truetype"); }
 
 :root {
   --bg: #fafafa;

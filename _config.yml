@@ -1,29 +1,15 @@
-title: glosse.me
-tagline: eliana's corner of the web
-description: glosse.me — eliana's corner of the web.
-url: https://glosse.me
+title: bookmarks
+tagline: eliana's resource bookmarks
+description: a hand-kept shelf of useful links, sorted by category.
+url: https://jubilancy.github.io   # change this when the site gets its own address
 lang: en
 author: eliana
-
-# Used by jekyll-seo-tag for the structured data search engines read.
-social:
-  name: eliana
-  links:
-    - https://github.com/jubilancy
-    - https://bsky.app/profile/glosse.me
-
-# Accounts the live pages read from (exposed to the browser as window.GLOSSE).
-github_user: jubilancy
-github_repo: jubilancy/glosse.me
-bluesky: glosse.me
-
+home_site: https://glosse.me      # where the header button goes
 favicon: https://www.favicon.cc/favicon/656/281/favicon.png
 
-permalink: pretty
-# Folders of markdown become sections automatically (see README, "Adding content").
-auto_nav: true        # new sections appear in the header; false = terminal only
-sections_ignore: [content]   # top-level folders to never treat as sections (content/ holds one-off pages)
+recent_count: 6                   # links under "recently added" on the home page (0 hides it)
 
+permalink: pretty
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
@@ -31,11 +17,4 @@ plugins:
 sass:
   style: compressed
 
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.md
-  - docs
-  - vendor
-  - .github
-  - .bundle
+exclude: [links.csv, Gemfile, Gemfile.lock, README.md, vendor, .github, .bundle]

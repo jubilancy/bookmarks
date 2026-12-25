@@ -1,5 +1,5 @@
 <header>
-  <a class="site-title" href="/">{{ site.title }}</a>
+  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav>
     <span class="bee-track" aria-hidden="true">
       <span class="bee-run">
@@ -8,7 +8,7 @@
       </span>
       <span class="bee-arrow">&gt;</span>
     </span>
-    <a class="nav-button" href="/navigate/"{% if page.url == "/navigate/" %} aria-current="page"{% endif %}>navigate</a>
+    <a class="nav-button" href="{{ site.home_site }}">glosse.me</a>
     <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark">◐</button>
   </nav>
 </header>

@@ -1,50 +1,32 @@
 ---
 layout: default
-title: glosse.me
-scripts: [/assets/js/home.js]
+title: bookmarks
 ---
-<h1 class="page-title">hi, i'm eliana 👋</h1>
-<a class="hero-link" href="https://web.archive.org/web/20090831175808/http://geocities.com/mnovelland/main.html" rel="noopener"><img class="hero-gif" src="https://blob.gifcities.org/gifcities/A5EWMNH2DYQLKAD4RVEIJNVLFNU6UA5Y.gif" alt="animated banner from an archived GeoCities page" width="211" height="27" loading="lazy" /></a>
-<p class="lede">
-  I build small things for the web — feeds, galleries, bookmark tools, gardens of
-  half-finished notes. Nothing here asks you to sign up for anything.
-</p>
-<p class="lede">
-  This is home base. Everything else lives one link away: what I'm
-  <a href="/projects/">building</a>, what I'm <a href="/notes/">thinking about</a>,
-  and <a href="/about/">who's typing</a>.
-</p>
+<h1 class="page-title">a shelf of good links</h1>
+<p class="lede">{{ site.data.link_total }} resources i keep coming back to, sorted into {{ site.data.shelves.size }} categories.</p>
+<input class="nav-search" id="search" type="search" placeholder="search every link…" aria-label="Search every link" autocomplete="off" data-src="{{ '/links.json' | relative_url }}">
+<p class="state" id="searchState" role="status" hidden></p>
+<ul class="cards" id="results" hidden></ul>
 
-<section>
-  <div class="section-heading"><span>sites</span></div>
-  <ul class="link-list">
-    {%- for s in site.data.sites %}
-    <li>
-      <a href="{{ s.url }}">
-        <span class="name">{{ s.name }}</span>
-        <span class="desc">{{ s.desc }}</span>
-      </a>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section>
-  <div class="section-heading">
-    <span>recent repos</span>
-    <a href="/projects/">see all</a>
-  </div>
-  <ul class="repo-list" id="repoPreview">
-    <li class="state">Loading repos…</li>
-  </ul>
-</section>
-
-<section>
-  <div class="section-heading">
-    <span>latest notes</span>
-    <a href="/notes/">see all</a>
-  </div>
-  <ul class="note-list" id="notePreview">
-    <li class="state">Loading notes…</li>
-  </ul>
-</section>
+<div id="browse">
+  <section>
+    <div class="section-heading"><span>categories</span></div>
+    <ul class="shelves">
+      {%- for s in site.data.shelves %}
+      <li><a href="{{ s.url | relative_url }}">
+        {% include critter.html name=s.critter %}
+        <span class="sh-title">{{ s.title | escape }} <span class="n">{{ s.links.size }}</span></span>
+        {% if s.blurb %}<span class="sh-blurb">{{ s.blurb | escape }}</span>{% endif %}
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {% if site.data.recent.size > 0 %}
+  <section>
+    <div class="section-heading"><span>recently added</span></div>
+    <ul class="cards">
+      {%- for l in site.data.recent %}{% include link-card.html link=l category=true %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
