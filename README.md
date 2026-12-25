@@ -25,12 +25,12 @@ A row with a broken address, or a repeat of the same link in the same category, 
 | I want to… | Edit |
 |---|---|
 | order categories, or give one a title, blurb or critter | `_data/categories.yml` (optional) |
-| change colors or layout | `_sass/links.scss` |
+| change the font, colors or layout | `_sass/links.scss` |
 | change the intro text | `index.html` |
 | change footer links | `_data/social.yml` |
 | change the title, favicon or number of recent links | `_config.yml` |
 
-`glosse.scss`, `features.scss` and `atmosphere.scss` come from glosse.me. The only change is that font addresses are relative.
+`glosse.scss`, `features.scss` and `atmosphere.scss` come from glosse.me. The only change is that the Luxi Mono font is taken out; this site uses IBM Plex Mono.
 
 ## Setup
 
