@@ -1,0 +1,21 @@
+# Optional. A category works without being listed here: its page is made from
+# the CSV alone. List one to put it first, or to give it a title, a one-line
+# blurb or a critter. The key is the slug (the last part of the address).
+# Critters are the file names in assets/critters/gif/.
+dev:
+  blurb: tools and docs for making things on the web
+  critter: spider
+books:
+  blurb: free ebooks and catalogs
+  critter: owl
+digital-collections:
+  title: digital collections
+  blurb: museums, libraries and archives, scanned
+  critter: moth
+design:
+  blurb: type, icons and reference images
+  critter: butterfly
+indie-web:
+  title: indie web
+  blurb: small sites and the people who make them
+  critter: snail

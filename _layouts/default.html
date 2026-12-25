@@ -13,11 +13,6 @@
   {% include footer.html %}
   <script src="{{ '/assets/js/fs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {% if content contains 'class="embed ' %}<script src="{{ '/assets/js/embeds.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {% endif %}{% if content contains 'class="footnotes"' %}<script src="{{ '/assets/js/footnotes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {% endif %}{% for src in page.scripts %}<script src="{{ src | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  {% endfor %}{% if page.inline_script %}<script>
-{{ page.inline_script }}
-  </script>{% endif %}
+  <script src="{{ '/assets/js/links.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

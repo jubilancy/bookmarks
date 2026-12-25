@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign shelf = page.shelf -%}
+<div class="shelf-page">
+  <nav class="rail" aria-label="Categories">
+    <a href="{{ '/' | relative_url }}">← all</a>
+    {%- for s in site.data.shelves %}
+    <a href="{{ s.url | relative_url }}"{% if s.slug == shelf.slug %} aria-current="page"{% endif %}>{{ s.title | escape }} <span class="n">{{ s.links.size }}</span></a>
+    {%- endfor %}
+  </nav>
+  <div>
+    <h1 class="page-title">{% include critter.html name=shelf.critter %}{{ shelf.title | escape }}</h1>
+    {% if shelf.blurb %}<p class="lede">{{ shelf.blurb | escape }}</p>{% endif %}
+    <input class="nav-search" id="filter" type="search" placeholder="filter {{ shelf.links.size }} link{% if shelf.links.size != 1 %}s{% endif %}…" aria-label="Filter these links" autocomplete="off">
+    {%- if shelf.tags.size > 1 %}
+    <div class="chips" role="group" aria-label="Filter by tag">
+      {%- for t in shelf.tags %}<button type="button" class="chip" aria-pressed="false" data-tag="{{ t | escape }}">{{ t | escape }}</button>{% endfor -%}
+    </div>
+    {%- endif %}
+    <ul class="cards" id="cards">
+      {%- for l in shelf.links %}{% include link-card.html link=l %}{% endfor %}
+    </ul>
+    <p class="state" id="empty" role="status" hidden>nothing here matches.</p>
+  </div>
+</div>

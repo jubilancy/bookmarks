@@ -1,0 +1,25 @@
+title,url,category,description,tags
+regex101,https://regex101.com/,dev,"Build, test, debug and convert regex with live matches and explanations.",tools
+JSON Crack,https://jsoncrack.com/,dev,"Turns JSON, CSV, YAML and XML into interactive graphs.","data, tools"
+Jekyll,https://jekyllrb.com/,dev,Transform your plain text into static websites and blogs.,static-sites
+SVG Viewer,https://www.svgviewer.dev/,dev,"View, edit and optimize SVGs online.","svg, tools"
+OCR.space,https://ocr.space/,dev,Free online OCR and an API for pulling text out of images and scans.,"ocr, tools"
+ImageMagick,https://imagemagick.org/,dev,"Open-source suite for creating, editing and converting images in over 200 formats.","images, cli"
+Project Gutenberg,https://www.gutenberg.org/,books,"A library of over 75,000 free ebooks. No fees, no registration.",ebooks
+Standard Ebooks,https://standardebooks.org/,books,"Free ebooks with professional-quality formatting and typography.",ebooks
+Open Library,https://openlibrary.org/,books,"An open, editable library catalog, building towards a web page for every book ever published.",catalog
+The Public Domain Review,https://publicdomainreview.org/,Digital Collections,"Curious and compelling works from the history of art, literature and ideas.","public-domain, essays"
+Web Gallery of Art,https://www.wga.hu/,Digital Collections,"Searchable database of fine art and architecture images, 200 to 1900.",art
+Art Institute of Chicago,https://www.artic.edu/collection,Digital Collections,"The museum's collection, spanning 5,000 years of creativity.","art, museum"
+Rijksmuseum,https://www.rijksmuseum.nl/en/collection,Digital Collections,,"art, museum"
+Wikimedia Commons,https://commons.wikimedia.org/wiki/Main_Page,Digital Collections,,images
+JSTOR,https://about.jstor.org/,Digital Collections,"A nonprofit platform for research, teaching and digital stewardship.",research
+FLINT*ype,https://flintype.com/,design,"An archive and showcase of typefaces by marginalised FLINTA* designers.",type
+Font Library,https://fontlibrary.org/,design,Free font downloads.,type
+Iconoir,https://iconoir.com/,design,"Free, open source SVG icons, MIT licensed.",icons
+FreeSVG,https://freesvg.org/,design,"170,000+ public domain graphics and vector clipart.","svg, public-domain"
+Gurafiku,https://gurafiku.tumblr.com/,design,Visual research surveying the history of graphic design in Japan.,"japan, reference"
+Heritage Library,https://www.heritagetype.com/pages/free-vintage-illustrations,design,Free vintage illustrations from Heritage Type Co.,illustration
+Neocities,https://neocities.org/,indie web,Create and surf awesome websites for free.,hosting
+IndieWeb,https://indieweb.org/,indie web,A people-focused alternative to the corporate web.,community
+Maggie Appleton,https://maggieappleton.com/,indie web,"A digital garden of visual essays, notes and patterns about programming, design and anthropology.",gardens

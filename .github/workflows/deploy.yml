@@ -4,15 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
-  issues:
-    types: [closed, reopened] # republish /ask/ when a question is answered
   workflow_dispatch:
-  schedule:
-    - cron: "0 12 * * *" # daily rebuild keeps generated pages fresh
 
 permissions:
   contents: read
-  issues: read
   pages: write
   id-token: write
 
@@ -25,24 +20,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # post dates come from git history
 
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
-      - name: Fetch answered questions
-        run: bash .github/scripts/fetch-ama.sh || echo '[]' > _data/ama.json
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
+      # Knows whether the site is at its own address or jubilancy.github.io/bookmarks
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
 
       - name: Build with Jekyll
-        run: bundle exec jekyll build
+        run: bundle exec jekyll build --baseurl "$BASE_PATH"
         env:
           JEKYLL_ENV: production
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
