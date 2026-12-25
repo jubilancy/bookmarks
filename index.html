@@ -1,9 +1,9 @@
 ---
 layout: default
-title: bookmarks
+title: bookmarks.glosse.me
 ---
 <h1 class="page-title">a shelf of good links</h1>
-<p class="lede">{{ site.data.link_total }} resources i keep coming back to, sorted into {{ site.data.shelves.size }} categories.</p>
+<p class="lede">{{ site.data.link_total }} resource{% if site.data.link_total != 1 %}s{% endif %} i keep coming back to{% if site.data.shelves.size > 1 %}, sorted into {{ site.data.shelves.size }} categories{% endif %}.</p>
 <input class="nav-search" id="search" type="search" placeholder="search every link…" aria-label="Search every link" autocomplete="off" data-src="{{ '/links.json' | relative_url }}">
 <p class="state" id="searchState" role="status" hidden></p>
 <ul class="cards" id="results" hidden></ul>

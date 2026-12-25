@@ -74,14 +74,15 @@ h1.page-title { font-size: 1.25rem; }
 .shelves .critter { grid-row: span 2; align-self: start; }
 .sh-title { font-weight: 700; font-size: 0.95rem; overflow-wrap: anywhere; }
 .sh-blurb { color: var(--muted); font-size: 0.8rem; line-height: 1.55; margin-top: 0.25rem; }
-.shelves a:hover, .link-card a:hover { border-color: var(--accent); }
-.shelves a:hover .sh-title, .link-card a:hover .lc-title { color: var(--accent); }
+.shelves a:hover, .link-card:hover { border-color: var(--accent); }
+.shelves a:hover .sh-title, .link-card:hover .lc-title { color: var(--accent); }
 
 /* ---------- link cards ---------- */
 
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
 #results { margin-top: 0.25rem; }
-.link-card a {
+.link-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -89,16 +90,20 @@ h1.page-title { font-size: 1.25rem; }
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card);
-  color: var(--fg);
-  text-decoration: none;
   overflow-wrap: anywhere;
   transition: border-color 0.15s ease;
 }
-.lc-title { font-weight: 700; font-size: 0.9rem; transition: color 0.15s ease; }
+.lc-title { color: var(--fg); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: color 0.15s ease; }
+.lc-title::after { content: ""; position: absolute; inset: 0; border-radius: 8px; } /* the whole card is the link */
+.lc-title:focus-visible { outline: none; }
+.lc-title:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lc-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; margin-bottom: 0.7rem; background: var(--border); }
 .lc-host { color: var(--accent); font-size: 0.75rem; margin-top: 0.15rem; }
 .lc-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-top: 0.55rem; }
 .lc-note { font-size: 0.82rem; font-style: italic; line-height: 1.6; margin-top: 0.55rem; padding-left: 0.7rem; border-left: 2px solid var(--accent); white-space: pre-line; }
-.lc-foot { color: var(--muted); font-size: 0.72rem; margin-top: auto; padding-top: 0.7rem; }
+.lc-foot { color: var(--muted); font-size: 0.72rem; margin-top: auto; padding-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; }
+.lc-foot a { position: relative; z-index: 1; color: inherit; text-underline-offset: 3px; }
+.lc-foot a:hover { color: var(--accent); }
 
 /* ---------- category page: list of categories beside the links ---------- */
 

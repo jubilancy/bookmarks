@@ -56,7 +56,7 @@
     root.addEventListener('click', function () { input.focus(); });
   }
 
-  function label() { return 'eliana@bookmarks:~' + (cwd() ? '/' + cwd() : '') + '$'; }
+  function label() { return 'eliana@bookmarks.glosse.me:~' + (cwd() ? '/' + cwd() : '') + '$'; }
   function line(text, href, cls) {
     var d = document.createElement('div');
     d.className = 'term-line' + (cls ? ' ' + cls : '');

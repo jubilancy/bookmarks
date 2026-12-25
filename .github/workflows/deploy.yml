@@ -26,6 +26,13 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
+      # Remembers what was looked up about each link, so builds stay quick
+      - uses: actions/cache@v4
+        with:
+          path: .jekyll-cache/links
+          key: links-${{ github.run_id }}
+          restore-keys: links-
+
       # Knows whether the site is at its own address or jubilancy.github.io/bookmarks
       - id: pages
         if: github.event_name != 'pull_request'

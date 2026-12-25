@@ -1,13 +1,27 @@
-title: bookmarks
+title: bookmarks.glosse.me
 tagline: eliana's resource bookmarks
 description: a hand-kept shelf of useful links, sorted by category.
-url: https://jubilancy.github.io   # change this when the site gets its own address
+url: https://bookmarks.glosse.me
 lang: en
 author: eliana
+
+# Used by jekyll-seo-tag for the structured data search engines read.
+social:
+  name: eliana
+  links:
+    - https://github.com/jubilancy
+    - https://bsky.app/profile/glosse.me
+
 home_site: https://glosse.me      # where the header button goes
 favicon: https://www.favicon.cc/favicon/656/281/favicon.png
 
 recent_count: 6                   # links under "recently added" on the home page (0 hides it)
+
+# Blank cells in links.csv are filled in from the linked page. Choose from
+# title, description, image, author. An empty list [] turns this off.
+lookup:
+  fill: [title, description]
+  max_seconds: 240                # longest one build may spend; the rest wait for the next build
 
 permalink: pretty
 plugins:

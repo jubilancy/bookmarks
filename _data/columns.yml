@@ -1,0 +1,25 @@
+# The columns of links.csv. Only `url` has to be there, and any cell can be blank.
+#
+# `names` lists the other headers each column may go by. To call "category"
+# something else in your CSV, add your word to its list. Capitals, dashes and
+# underscores don't matter.
+#
+# Any column that isn't listed here still works: it shows on the card as
+# "header: value" and is searchable. Just add it to the CSV.
+names:
+  url:         [link, href]
+  title:       [name]
+  category:    [folder, collection]
+  description: [desc, excerpt]
+  note:        [notes, comment]
+  tags:        [tag]
+  image:       [cover, thumbnail]
+  author:      [artist, creator, by]
+  published:   []            # when the original came out; "false" hides the link
+  date:        [created, added, date added]
+  updated:     []
+  source:      [via]         # the page where you found it
+  draft:       []            # "true" hides the link
+
+# Columns to leave off the site. The CSV itself is still public on GitHub.
+hide: [id, favorite, highlights]

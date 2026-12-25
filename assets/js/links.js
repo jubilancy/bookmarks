@@ -47,7 +47,7 @@
         return r.json();
       }).then(function (all) {
         all.forEach(function (l) {
-          l.text = [l.title, l.host, l.description, l.note, l.category, l.tags.join(' ')].join(' ').toLowerCase();
+          l.text = [l.title, l.host, l.description, l.note, l.category, l.tags.join(' '), l.meta.map(function (m) { return m.text; }).join(' ')].join(' ').toLowerCase();
         });
         return all;
       });
@@ -55,24 +55,34 @@
     }
     return loading;
   }
-  function span(cls, text) {
-    var s = document.createElement('span');
-    s.className = cls;
-    s.textContent = text;
-    return s;
+  // Same markup as _includes/link-card.html.
+  function make(tag, cls, text, href) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    if (href) { el.href = href; el.rel = 'noopener'; }
+    return el;
   }
   function card(l) {
-    var li = document.createElement('li');
-    var a = document.createElement('a');
-    li.className = 'link-card';
-    a.href = l.url;
-    a.rel = 'noopener';
-    a.appendChild(span('lc-title', l.title));
-    a.appendChild(span('lc-host', l.host));
-    if (l.description) a.appendChild(span('lc-desc', l.description));
-    if (l.note) a.appendChild(span('lc-note', l.note));
-    a.appendChild(span('lc-foot', l.category));
-    li.appendChild(a);
+    var li = make('li', 'link-card');
+    if (l.image) {
+      var img = make('img', 'lc-img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.src = l.image;
+      li.appendChild(img);
+    }
+    li.appendChild(make('a', 'lc-title', l.title, l.url));
+    li.appendChild(make('span', 'lc-host', l.host));
+    if (l.description) li.appendChild(make('span', 'lc-desc', l.description));
+    if (l.note) li.appendChild(make('span', 'lc-note', l.note));
+    var foot = make('span', 'lc-foot');
+    l.meta.concat([{ text: l.category }]).forEach(function (m) {
+      foot.appendChild(m.url ? make('a', '', m.text + ' ↗', m.url) : make('span', '', m.text));
+      foot.appendChild(document.createTextNode(' '));
+    });
+    li.appendChild(foot);
     return li;
   }
   function say(text) { state.textContent = text; state.hidden = !text; }

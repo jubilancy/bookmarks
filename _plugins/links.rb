@@ -1,11 +1,14 @@
 require "csv"
 require "date"
 require "uri"
+require_relative "lookup"
 
 # Turns links.csv into the site. Every distinct value in the category
 # column becomes a page: "Digital Collections" -> /digital-collections/.
-# Rows that can't be used are skipped with a warning naming the row, so one bad
-# line never breaks the build.
+# Only the url column is needed. Blank cells are filled in from the linked page
+# where possible (lookup.rb) and otherwise left out. Rows without a usable url are
+# skipped with a warning naming the row, so one bad line never breaks the build.
+# Column names live in _data/columns.yml.
 #
 # Also fills in, for the templates:
 #   site.data.shelves         the categories, each with its links
@@ -16,21 +19,14 @@ class LinkShelves < Jekyll::Generator
   priority :high
 
   FILE = "links.csv".freeze
-  # Accepted header names, so exports from other apps work without renaming.
-  COLUMNS = {
-    "title"       => %w[title name],
-    "url"         => %w[url link href],
-    "category"    => %w[category folder collection],
-    "description" => %w[description desc excerpt],
-    "note"        => %w[note notes comment],
-    "tags"        => %w[tags tag],
-    "date"        => %w[date added created],
-  }.freeze
+  FIELDS = %w[url title category description note tags image author published date updated source draft].freeze
   RESERVED = %w[assets].freeze # folders the site already uses
 
   def generate(site)
     @site = site
     links = read
+    LinkLookup.new(site).fill(links)
+    links.each { |l| finish(l) }
     shelves = shelve(links)
     site.data["shelves"] = shelves
     site.data["link_total"] = links.size
@@ -53,24 +49,38 @@ class LinkShelves < Jekyll::Generator
     nil # so `next warn(...)` drops the row
   end
 
+  def norm(header)
+    header.to_s.strip.downcase.gsub(/[\s_-]+/, " ")
+  end
+
+  # -> { "title" => [headers that feed it], ... }, [headers of the owner's own columns]
+  def columns(headers)
+    conf = @site.data["columns"] || {}
+    names = conf["names"] || {}
+    cols = FIELDS.to_h do |field|
+      accepted = [field, *names[field]].map { |n| norm(n) }
+      [field, accepted.filter_map { |n| headers.find { |h| norm(h) == n } }]
+    end
+    hidden = Array(conf["hide"]).map { |h| norm(h) }
+    own = headers.uniq - cols.values.flatten
+    [cols, own.reject { |h| norm(h).empty? || hidden.include?(norm(h)) }]
+  end
+
   def read
     path = File.join(@site.source, FILE)
     table = CSV.parse(File.read(path, encoding: "bom|utf-8"), headers: true, liberal_parsing: true)
-    headers = table.headers.compact
-    cols = COLUMNS.transform_values do |names|
-      names.filter_map { |n| headers.find { |h| h.strip.downcase == n } }
-    end
-    %w[url category].each do |need|
-      raise Jekyll::Errors::FatalException, "#{FILE} needs a #{need} column" if cols[need].empty?
-    end
+    cols, own = columns(table.headers.compact)
+    raise Jekyll::Errors::FatalException, "#{FILE} needs a url column" if cols["url"].empty?
 
     seen = {}
     table.each_with_index.filter_map do |row, i|
+      next if row.fields.all? { |v| v.to_s.strip.empty? }
+
       # first filled-in column wins, e.g. description, else excerpt
       link = cols.transform_values { |hs| hs.map { |h| row[h].to_s.strip }.find { |v| !v.empty? } }
-      next if link.values.none?
+      next if link["draft"].to_s.match?(/\A(true|yes|x|1)\z/i) || link["published"].to_s.match?(/\A(false|no)\z/i)
 
-      where = "row #{i + 2} (#{link["title"] || link["url"]})"
+      where = "row #{i + 2} (#{link["title"] || link["url"] || "no url"})"
       host = host_of(link["url"])
       next warn("#{where} skipped: no usable http(s) url") unless host
 
@@ -81,11 +91,47 @@ class LinkShelves < Jekyll::Generator
 
       seen[key] = i + 2
       link["host"] = host.delete_prefix("www.")
-      link["title"] ||= link["host"]
       link["tags"] = link["tags"].to_s.split(/[,;]/).map { |t| t.strip.delete_prefix("#").downcase }.reject(&:empty?).uniq
+      link["own"] = own.map { |h| [h.strip, row[h].to_s.strip] }.reject { |_, v| v.empty? }
       link["date"] = parse_date(link["date"])
       link
     end
+  end
+
+  # Runs after the lookup, once every value that can be known is known.
+  def finish(link)
+    link["title"] ||= title_from(link["url"], link["host"])
+    link["description"] = nil if link["description"] == link["title"] # some pages repeat it
+    link["image"] = nil unless link["image"] && host_of(link["image"])
+
+    # The small print on a card: [{ "text" => ..., "url" => ... or nil }]
+    meta = []
+    meta << { "text" => "by #{link["author"]}" } if link["author"]
+    meta << { "text" => "originally #{pretty_date(link["published"])}" } if link["published"]
+    meta << { "text" => "updated #{pretty_date(link["updated"])}" } if link["updated"]
+    if link["source"]
+      host = host_of(link["source"])
+      meta << { "text" => "via #{host ? host.delete_prefix("www.") : link["source"]}", "url" => host && link["source"] }
+    end
+    link.delete("own").each do |name, value|
+      host = host_of(value)
+      meta << { "text" => "#{name.downcase}: #{host ? host.delete_prefix("www.") : value}", "url" => host && value }
+    end
+    link["meta"] = meta
+  end
+
+  # "https://x.com/posts/a-good-read.html" -> "a good read"; otherwise the domain.
+  def title_from(url, host)
+    last = URI.decode_www_form_component(url[%r{\Ahttps?://[^/?#]+([^?#]*)}i, 1].to_s).split("/").last.to_s
+    words = last.sub(/\.\w{2,5}\z/, "").tr("-_+", " ").squeeze(" ").strip
+    words.match?(/\p{L}{2,} \p{L}{2,}/) ? words : host
+  rescue ArgumentError
+    host
+  end
+
+  def pretty_date(text)
+    return text if text.match?(/\A\D*\d{4}\D*\z/) # just a year, "c. 1890"
+    parse_date(text)&.strftime("%b %-d, %Y") || text
   end
 
   def host_of(url)
